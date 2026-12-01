@@ -1,0 +1,21 @@
+{
+ "bars": 270,
+ "first": "20251027",
+ "last": "20261201",
+ "last_close": 1261000,
+ "high_52w_recomputed": {
+  "date": "20260625",
+  "high": 2987000,
+  "close": 2917000
+ },
+ "low_52w_recomputed": {
+  "date": "20251201",
+  "low": 525000,
+  "close": 538000
+ },
+ "naver_totalInfos_52w": {
+  "lastClosePrice": "1,237,000",
+  "highPriceOf52Weeks": "3,002,000",
+  "lowPriceOf52Weeks": "525,000"
+ }
+}

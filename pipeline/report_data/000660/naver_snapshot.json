@@ -1,0 +1,403 @@
+{
+ "stockName": "SK하이닉스",
+ "itemCode": "000660",
+ "totalInfos": [
+  {
+   "code": "lastClosePrice",
+   "key": "전일",
+   "value": "1,237,000"
+  },
+  {
+   "code": "openPrice",
+   "key": "시가",
+   "value": "1,237,000",
+   "compareToPreviousPrice": {
+    "code": "3",
+    "text": "보합",
+    "name": "UNCHANGED"
+   }
+  },
+  {
+   "code": "highPrice",
+   "key": "고가",
+   "value": "1,329,000",
+   "compareToPreviousPrice": {
+    "code": "2",
+    "text": "상승",
+    "name": "RISING"
+   }
+  },
+  {
+   "code": "lowPrice",
+   "key": "저가",
+   "value": "1,236,000",
+   "compareToPreviousPrice": {
+    "code": "5",
+    "text": "하락",
+    "name": "FALLING"
+   }
+  },
+  {
+   "code": "accumulatedTradingVolume",
+   "key": "거래량",
+   "value": "7,478,265"
+  },
+  {
+   "code": "accumulatedTradingValue",
+   "key": "대금",
+   "value": "9조 5,878억"
+  },
+  {
+   "code": "marketValue",
+   "key": "시총",
+   "value": "891조 2,737억"
+  },
+  {
+   "code": "foreignRate",
+   "key": "외인소진율",
+   "value": "49.48%"
+  },
+  {
+   "code": "highPriceOf52Weeks",
+   "key": "52주 최고",
+   "value": "3,002,000"
+  },
+  {
+   "code": "lowPriceOf52Weeks",
+   "key": "52주 최저",
+   "value": "525,000"
+  },
+  {
+   "code": "per",
+   "key": "PER",
+   "value": "4.82배",
+   "valueDesc": "2026.09."
+  },
+  {
+   "code": "eps",
+   "key": "EPS",
+   "value": "261,625원",
+   "valueDesc": "2026.09."
+  },
+  {
+   "code": "cnsPer",
+   "key": "추정PER",
+   "value": "3.56배"
+  },
+  {
+   "code": "cnsEps",
+   "key": "추정EPS",
+   "value": "354,118원"
+  },
+  {
+   "code": "pbr",
+   "key": "PBR",
+   "value": "2.91배",
+   "valueDesc": "2026.09."
+  },
+  {
+   "code": "bps",
+   "key": "BPS",
+   "value": "433,826원",
+   "valueDesc": "2026.09."
+  },
+  {
+   "code": "dividendYieldRatio",
+   "key": "배당수익률",
+   "value": "1.83%",
+   "valueDesc": "2026.02."
+  },
+  {
+   "code": "dividend",
+   "key": "주당배당금",
+   "value": "22,625원",
+   "valueDesc": "2026.02."
+  }
+ ],
+ "consensusInfo": {
+  "itemCode": "000660",
+  "createDate": "2026-11-30",
+  "recommMean": "4.00",
+  "priceTargetMean": "2,929,091"
+ },
+ "researches": [
+  {
+   "id": 97571,
+   "cd": "000660",
+   "nm": "SK하이닉스",
+   "bnm": "iM증권",
+   "tit": "HBM 하나로 시가총액 설명",
+   "rcnt": "72208",
+   "wdt": "20261104"
+  },
+  {
+   "id": 97256,
+   "cd": "000660",
+   "nm": "SK하이닉스",
+   "bnm": "하나증권",
+   "tit": "메모리 가격 상회로 실적 상향",
+   "rcnt": "45543",
+   "wdt": "20261029"
+  },
+  {
+   "id": 97251,
+   "cd": "000660",
+   "nm": "SK하이닉스",
+   "bnm": "교보증권",
+   "tit": "3Q26 Review 변함없는 방향성",
+   "rcnt": "30476",
+   "wdt": "20261029"
+  },
+  {
+   "id": 97245,
+   "cd": "000660",
+   "nm": "SK하이닉스",
+   "bnm": "유안타증권",
+   "tit": "4Q26 예상 영업이익 118.2조원",
+   "rcnt": "27906",
+   "wdt": "20261029"
+  },
+  {
+   "id": 97241,
+   "cd": "000660",
+   "nm": "SK하이닉스",
+   "bnm": "SK증권",
+   "tit": "여전히 강력하다",
+   "rcnt": "23632",
+   "wdt": "20261029"
+  }
+ ],
+ "industryCode": "278",
+ "industryCompareInfo": [
+  {
+   "stockType": "domestic",
+   "stockEndType": "stock",
+   "itemCode": "005930",
+   "reutersCode": "005930",
+   "stockName": "삼성전자",
+   "sosok": "0",
+   "closePrice": "193,000",
+   "compareToPreviousClosePrice": "1,300",
+   "compareToPreviousPrice": {
+    "code": "2",
+    "text": "상승",
+    "name": "RISING"
+   },
+   "fluctuationsRatio": "0.68",
+   "accumulatedTradingVolume": "-",
+   "accumulatedTradingValue": "-",
+   "marketValue": "1,128,331,771",
+   "nav": "N/A",
+   "threeMonthEarningRate": "N/A",
+   "stockExchangeType": {
+    "code": "KS",
+    "zoneId": "Asia/Seoul",
+    "nationType": "KOR",
+    "delayTime": 0,
+    "startTime": "0900",
+    "endTime": "1530",
+    "closePriceSendTime": "1630",
+    "nameKor": "코스피",
+    "nameEng": "KOSPI",
+    "stockType": "domestic",
+    "nationCode": "KOR",
+    "nationName": "대한민국",
+    "name": "KOSPI"
+   },
+   "endUrl": "https://m.stock.naver.com/domestic/stock/005930",
+   "newPcUrl": "https://stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "stockType": "domestic",
+   "stockEndType": "stock",
+   "itemCode": "402340",
+   "reutersCode": "402340",
+   "stockName": "SK스퀘어",
+   "sosok": "0",
+   "closePrice": "797,000",
+   "compareToPreviousClosePrice": "27,000",
+   "compareToPreviousPrice": {
+    "code": "2",
+    "text": "상승",
+    "name": "RISING"
+   },
+   "fluctuationsRatio": "3.51",
+   "accumulatedTradingVolume": "-",
+   "accumulatedTradingValue": "-",
+   "marketValue": "105,143,426",
+   "nav": "N/A",
+   "threeMonthEarningRate": "N/A",
+   "stockExchangeType": {
+    "code": "KS",
+    "zoneId": "Asia/Seoul",
+    "nationType": "KOR",
+    "delayTime": 0,
+    "startTime": "0900",
+    "endTime": "1530",
+    "closePriceSendTime": "1630",
+    "nameKor": "코스피",
+    "nameEng": "KOSPI",
+    "stockType": "domestic",
+    "nationCode": "KOR",
+    "nationName": "대한민국",
+    "name": "KOSPI"
+   },
+   "endUrl": "https://m.stock.naver.com/domestic/stock/402340",
+   "newPcUrl": "https://stock.naver.com/domestic/stock/402340"
+  },
+  {
+   "stockType": "domestic",
+   "stockEndType": "stock",
+   "itemCode": "042700",
+   "reutersCode": "042700",
+   "stockName": "한미반도체",
+   "sosok": "0",
+   "closePrice": "173,200",
+   "compareToPreviousClosePrice": "5,300",
+   "compareToPreviousPrice": {
+    "code": "2",
+    "text": "상승",
+    "name": "RISING"
+   },
+   "fluctuationsRatio": "3.16",
+   "accumulatedTradingVolume": "-",
+   "accumulatedTradingValue": "-",
+   "marketValue": "16,508,073",
+   "nav": "N/A",
+   "threeMonthEarningRate": "N/A",
+   "stockExchangeType": {
+    "code": "KS",
+    "zoneId": "Asia/Seoul",
+    "nationType": "KOR",
+    "delayTime": 0,
+    "startTime": "0900",
+    "endTime": "1530",
+    "closePriceSendTime": "1630",
+    "nameKor": "코스피",
+    "nameEng": "KOSPI",
+    "stockType": "domestic",
+    "nationCode": "KOR",
+    "nationName": "대한민국",
+    "name": "KOSPI"
+   },
+   "endUrl": "https://m.stock.naver.com/domestic/stock/042700",
+   "newPcUrl": "https://stock.naver.com/domestic/stock/042700"
+  },
+  {
+   "stockType": "domestic",
+   "stockEndType": "stock",
+   "itemCode": "036930",
+   "reutersCode": "036930",
+   "stockName": "주성엔지니어링",
+   "sosok": "1",
+   "closePrice": "164,200",
+   "compareToPreviousClosePrice": "-2,500",
+   "compareToPreviousPrice": {
+    "code": "5",
+    "text": "하락",
+    "name": "FALLING"
+   },
+   "fluctuationsRatio": "-1.50",
+   "accumulatedTradingVolume": "-",
+   "accumulatedTradingValue": "-",
+   "marketValue": "7,632,200",
+   "nav": "N/A",
+   "threeMonthEarningRate": "N/A",
+   "stockExchangeType": {
+    "code": "KQ",
+    "zoneId": "Asia/Seoul",
+    "nationType": "KOR",
+    "delayTime": 0,
+    "startTime": "0900",
+    "endTime": "1530",
+    "closePriceSendTime": "1630",
+    "nameKor": "코스닥",
+    "nameEng": "KOSDAQ",
+    "stockType": "domestic",
+    "nationCode": "KOR",
+    "nationName": "대한민국",
+    "name": "KOSDAQ"
+   },
+   "endUrl": "https://m.stock.naver.com/domestic/stock/036930",
+   "newPcUrl": "https://stock.naver.com/domestic/stock/036930"
+  },
+  {
+   "stockType": "domestic",
+   "stockEndType": "stock",
+   "itemCode": "007660",
+   "reutersCode": "007660",
+   "stockName": "이수페타시스",
+   "sosok": "0",
+   "closePrice": "78,200",
+   "compareToPreviousClosePrice": "2,700",
+   "compareToPreviousPrice": {
+    "code": "2",
+    "text": "상승",
+    "name": "RISING"
+   },
+   "fluctuationsRatio": "3.58",
+   "accumulatedTradingVolume": "-",
+   "accumulatedTradingValue": "-",
+   "marketValue": "5,740,600",
+   "nav": "N/A",
+   "threeMonthEarningRate": "N/A",
+   "stockExchangeType": {
+    "code": "KS",
+    "zoneId": "Asia/Seoul",
+    "nationType": "KOR",
+    "delayTime": 0,
+    "startTime": "0900",
+    "endTime": "1530",
+    "closePriceSendTime": "1630",
+    "nameKor": "코스피",
+    "nameEng": "KOSPI",
+    "stockType": "domestic",
+    "nationCode": "KOR",
+    "nationName": "대한민국",
+    "name": "KOSPI"
+   },
+   "endUrl": "https://m.stock.naver.com/domestic/stock/007660",
+   "newPcUrl": "https://stock.naver.com/domestic/stock/007660"
+  },
+  {
+   "stockType": "domestic",
+   "stockEndType": "stock",
+   "itemCode": "058470",
+   "reutersCode": "058470",
+   "stockName": "리노공업",
+   "sosok": "1",
+   "closePrice": "53,200",
+   "compareToPreviousClosePrice": "-700",
+   "compareToPreviousPrice": {
+    "code": "5",
+    "text": "하락",
+    "name": "FALLING"
+   },
+   "fluctuationsRatio": "-1.30",
+   "accumulatedTradingVolume": "-",
+   "accumulatedTradingValue": "-",
+   "marketValue": "4,054,470",
+   "nav": "N/A",
+   "threeMonthEarningRate": "N/A",
+   "stockExchangeType": {
+    "code": "KQ",
+    "zoneId": "Asia/Seoul",
+    "nationType": "KOR",
+    "delayTime": 0,
+    "startTime": "0900",
+    "endTime": "1530",
+    "closePriceSendTime": "1630",
+    "nameKor": "코스닥",
+    "nameEng": "KOSDAQ",
+    "stockType": "domestic",
+    "nationCode": "KOR",
+    "nationName": "대한민국",
+    "name": "KOSDAQ"
+   },
+   "endUrl": "https://m.stock.naver.com/domestic/stock/058470",
+   "newPcUrl": "https://stock.naver.com/domestic/stock/058470"
+  }
+ ],
+ "irScheduleInfo": null,
+ "description": null
+}
