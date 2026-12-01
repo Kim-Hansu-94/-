@@ -125,7 +125,8 @@ def collect_dart(code: str, out: Path, key: str) -> None:
             print(f"  {year} {label}: status={status} CFS행={len(rows)}")
             if rows:
                 fin[f"{year}_{rc}_{label}"] = [
-                    {k: r.get(k) for k in ("account_nm", "thstrm_amount", "frmtrm_amount",
+                    {k: r.get(k) for k in ("account_nm", "thstrm_amount", "thstrm_add_amount",
+                                          "frmtrm_amount", "frmtrm_add_amount", "thstrm_nm",
                                           "thstrm_dt", "bfefrmtrm_amount", "sj_nm")} for r in rows]
             time.sleep(PAUSE)
     _save(out, "dart_financials.json", fin)
@@ -154,7 +155,8 @@ def collect_dart(code: str, out: Path, key: str) -> None:
     with zipfile.ZipFile(io.BytesIO(doc.content)) as zf:
         names = zf.namelist()
         print(f"  zip 파일 {names}")
-        raw = zf.read(names[0]).decode("utf-8", errors="replace")
+        # 사업보고서 본문이 파일 여럿에 나뉘어 있다(첫 파일은 표지·감사보고서 쪽이었다) → 전부 이어 붙인다.
+        raw = "\n".join(zf.read(n).decode("utf-8", errors="replace") for n in names)
     text = re.sub(r"[ \t]+", " ", BeautifulSoup(raw, "html.parser").get_text("\n"))
     text = re.sub(r"\n\s*\n+", "\n", text)
     print(f"  본문 {len(text):,}자")
