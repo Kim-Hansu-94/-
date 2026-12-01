@@ -1,0 +1,59 @@
+name: Report Collect
+
+# 리포트용 1차 자료 수집(종목 하나). DART 키가 시크릿에만 있어 작업 컨테이너에서는
+# 못 돌리므로 여기서 돌리고, 결과(공개 공시·시세 데이터)를 report-data/<종목코드>
+# 브랜치에 커밋해 세션에서 받아 읽는다. report_sources_probe.yml과 같은 방식.
+on:
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: '국내 종목코드 6자리'
+        default: '000660'
+  push:
+    paths:
+      - 'pipeline/src/report_collect.py'
+      - '.github/workflows/report_collect.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('pipeline/requirements.txt') }}
+          restore-keys: pip-
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Collect
+        working-directory: pipeline
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          TQDM_DISABLE: '1'
+          TICKER: ${{ github.event.inputs.ticker || '000660' }}
+        run: python -m src.report_collect "$TICKER"
+
+      - name: Commit result to data branch
+        env:
+          TICKER: ${{ github.event.inputs.ticker || '000660' }}
+        run: |
+          git config user.name "report-collect"
+          git config user.email "report-collect@users.noreply.github.com"
+          git checkout -B "report-data/$TICKER"
+          git add -f "pipeline/report_data/$TICKER"
+          git commit -m "report data: $TICKER" || { echo "변경 없음"; exit 0; }
+          git push -f origin "report-data/$TICKER"
