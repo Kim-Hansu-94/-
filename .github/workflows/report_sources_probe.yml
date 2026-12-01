@@ -1,0 +1,42 @@
+name: Report Sources Probe
+
+# 수동/푸시 실행 진단. 리포트 작성에 쓸 1차 자료(어닝콜·IR·실적 공시)를
+# 네이버·DART·SEC에서 구할 수 있는지 본다. 작업 컨테이너는 네이버·DART가
+# 막혀 있어 여기서만 확인된다 (kr_market_extras_probe.yml과 같은 방식).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pipeline/src/report_sources_probe.py'
+      - '.github/workflows/report_sources_probe.yml'
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('pipeline/requirements.txt') }}
+          restore-keys: pip-
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Probe report sources
+        working-directory: pipeline
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          # 연락처가 든 값이라 Variables에 두되 로그에는 절대 찍지 않는다(공개 저장소).
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+          TQDM_DISABLE: '1'
+        run: python -m src.report_sources_probe
