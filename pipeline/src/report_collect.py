@@ -164,13 +164,15 @@ def collect_dart(code: str, out: Path, key: str) -> None:
     starts = [m.start() for m in re.finditer(r"II\.\s*사업의\s*내용", text)]
     ends = [m.start() for m in re.finditer(r"III\.\s*재무에\s*관한\s*사항", text)]
     print(f"  사업의 내용 시작 후보 {len(starts)}개, 끝 후보 {len(ends)}개")
-    if starts and ends:
-        s = starts[-1] if len(starts) > 1 else starts[0]
-        e = next((x for x in ends if x > s), None)
-        if e:
-            _save(out, "business_section.txt", text[s:e])
-            return
-    _save(out, "business_report_full.txt", text[:400_000])
+    # 목차에도 같은 제목이 있고 본문 뒤쪽에도 같은 문구가 나온다 → (시작, 그 뒤 첫 끝) 쌍 중 가장 긴 구간이 본문이다.
+    pairs = [(s, next((e for e in ends if e > s), None)) for s in starts]
+    pairs = [(s, e) for s, e in pairs if e]
+    if pairs:
+        s, e = max(pairs, key=lambda p: p[1] - p[0])
+        print(f"  사업의 내용 구간 {s:,}~{e:,} ({e - s:,}자)")
+        _save(out, "business_section.txt", text[s:e])
+        return
+    _save(out, "business_report_full.txt", text)
 
 
 def main() -> None:
