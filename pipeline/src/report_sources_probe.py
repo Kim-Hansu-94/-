@@ -17,9 +17,12 @@ SEC는 요청자에 연락처가 든 User-Agent를 요구한다(없으면 www.se
 from __future__ import annotations
 
 import datetime as dt
+import io
+import json
 import os
 import re
 import time
+import zipfile
 
 import requests
 from bs4 import BeautifulSoup
@@ -98,7 +101,7 @@ def probe_naver() -> None:
     kr = [
         ("KR 통합", f"https://m.stock.naver.com/api/stock/{KR_CODE}/integration", None),
         ("KR 증권사 리포트 목록",
-         f"https://finance.naver.com/research/company_list.naver?searchType=itemCode&itemCode={KR_CODE}", "euc-kr"),
+         f"https://finance.naver.com/research/company_list.naver?searchType=itemCode&itemCode={KR_CODE}", "utf-8"),
         ("KR 공시 목록", f"https://finance.naver.com/item/news_notice.naver?code={KR_CODE}", "euc-kr"),
         ("KR WISEreport 기업개요",
          f"https://navercomp.wisereport.co.kr/v2/company/c1010001.aspx?cmp_cd={KR_CODE}", None),
@@ -110,6 +113,48 @@ def probe_naver() -> None:
     ]
     for label, url, enc in kr + us:
         _probe_url(label, url, headers=NAVER_HEADERS, encoding=enc)
+    _dump_naver_fields()
+    _dump_research_rows()
+
+
+def _show(label: str, value, limit: int = 700) -> None:
+    text = json.dumps(value, ensure_ascii=False)
+    print(f"  {label} ({len(text)}자): {text[:limit]}")
+
+
+def _dump_naver_fields() -> None:
+    print("\n-- 네이버 응답 안의 IR·리포트 관련 필드 원문 --")
+    kr = requests.get(f"https://m.stock.naver.com/api/stock/{KR_CODE}/integration",
+                      headers=NAVER_HEADERS, timeout=20).json()
+    for key in ("irScheduleInfo", "researches", "shareholdersMeetingInfo"):
+        _show(f"KR {key}", kr.get(key))
+    time.sleep(PAUSE)
+    us = requests.get(f"https://api.stock.naver.com/stock/{US_NAVER_CODE}/integration",
+                      headers=NAVER_HEADERS, timeout=20).json()
+    for key in ("reports", "summaries", "corporateOverview"):
+        _show(f"US {key}", us.get(key))
+    time.sleep(PAUSE)
+
+
+def _dump_research_rows() -> None:
+    print("\n-- 네이버 증권사 리포트 목록 (삼성전자) 첫 5행 --")
+    resp = requests.get(
+        f"https://finance.naver.com/research/company_list.naver?searchType=itemCode&itemCode={KR_CODE}",
+        headers=NAVER_HEADERS, timeout=20)
+    soup = BeautifulSoup(resp.content, "html.parser")
+    rows = [tr for tr in soup.select("table.type_1 tr") if tr.select("td")]
+    print(f"  표 행 {len(rows)}개")
+    shown = 0
+    for tr in rows:
+        cells = [td.get_text(" ", strip=True) for td in tr.select("td")]
+        links = [a.get("href") for a in tr.select("a") if a.get("href")]
+        if len(cells) < 3:
+            continue
+        print(f"  {cells} links={links[:3]}")
+        shown += 1
+        if shown >= 5:
+            break
+    time.sleep(PAUSE)
 
 
 def probe_dart() -> None:
@@ -140,10 +185,29 @@ def probe_dart() -> None:
     print(f"IR/잠정/공정공시 관련 {len(ir_rows)}건 (최신 10건):")
     for r in ir_rows[:10]:
         print(f"  {r.get('rcept_dt')} {r.get('report_nm')} rcept_no={r.get('rcept_no')}")
-    if ir_rows:
-        rcp = ir_rows[0].get("rcept_no")
-        _probe_url("DART 뷰어(첨부 확인용)", f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={rcp}",
-                   headers={"User-Agent": NAVER_HEADERS["User-Agent"]})
+    for kind in ("기업설명회", "잠정"):
+        row = next((r for r in ir_rows if kind in r.get("report_nm", "")), None)
+        if not row:
+            continue
+        rcp = row.get("rcept_no")
+        print(f"\n-- DART {row.get('report_nm').strip()} ({rcp}) 본문 --")
+        doc = requests.get(f"{DART_BASE}/document.xml", params={"crtfc_key": key, "rcept_no": rcp}, timeout=30)
+        print(f"  document.xml status={doc.status_code} bytes={len(doc.content)}")
+        try:
+            with zipfile.ZipFile(io.BytesIO(doc.content)) as zf:
+                for name in zf.namelist():
+                    raw = zf.read(name).decode("utf-8", errors="replace")
+                    plain = re.sub(r"\s+", " ", BeautifulSoup(raw, "html.parser").get_text(" "))
+                    print(f"  [{name}] {len(plain)}자: {plain[:900]}")
+        except zipfile.BadZipFile:
+            print(f"  zip 아님: {doc.text[:200]}")
+        time.sleep(PAUSE)
+        viewer = requests.get(f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={rcp}",
+                              headers={"User-Agent": NAVER_HEADERS["User-Agent"]}, timeout=20)
+        vs = BeautifulSoup(viewer.text, "html.parser")
+        opts = [o.get_text(" ", strip=True) for o in vs.select("select option")]
+        print(f"  뷰어 select 옵션(첨부 목록 후보): {opts[:20]}")
+        time.sleep(PAUSE)
 
 
 def probe_sec() -> None:
@@ -155,8 +219,13 @@ def probe_sec() -> None:
     if not ua:
         return
     headers = {"User-Agent": ua, "Accept-Encoding": "gzip, deflate"}
+    print(f"User-Agent 형태: 길이 {len(ua)}, '@' 포함={'@' in ua}, 공백 포함={' ' in ua}")
     sub = requests.get(f"https://data.sec.gov/submissions/CIK{APPLE_CIK}.json", headers=headers, timeout=30)
     print(f"submissions status={sub.status_code}")
+    if sub.status_code != 200:
+        body = re.sub(r"\s+", " ", BeautifulSoup(sub.text, "html.parser").get_text(" "))
+        print(f"  본문 앞 400자: {body[:400]}")
+        return
     recent = sub.json()["filings"]["recent"]
     target = None
     for i, form in enumerate(recent["form"]):
