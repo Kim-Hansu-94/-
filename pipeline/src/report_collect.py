@@ -143,6 +143,23 @@ def collect_dart(code: str, out: Path, key: str) -> None:
         time.sleep(PAUSE)
     _save(out, "dart_disclosures.json", listing)
 
+    # 잠정실적·IR 개최 공시 본문 — 분기 실적 수치와 IR 자료 위치가 여기 있을 수 있다.
+    for kind in ("잠정", "기업설명회"):
+        for r in [r for r in listing.get("I", []) if kind in r["report_nm"]][:2]:
+            try:
+                d = requests.get(f"{DART_BASE}/document.xml",
+                                 params={"crtfc_key": key, "rcept_no": r["rcept_no"]}, timeout=60)
+                d.raise_for_status()
+                with zipfile.ZipFile(io.BytesIO(d.content)) as zf:
+                    raw = "\n".join(zf.read(n).decode("utf-8", errors="replace") for n in zf.namelist())
+                body = re.sub(r"\s+", " ", BeautifulSoup(raw, "html.parser").get_text(" "))
+                print(f"  {r['rcept_dt']} {r['report_nm'].strip()}: {len(body):,}자")
+                print(f"    앞 600자: {body[:600]}")
+                _save(out, f"disclosure_{r['rcept_dt']}_{r['rcept_no']}.txt", body)
+            except Exception as exc:  # noqa: BLE001
+                print(f"  {r['rcept_no']} 본문 실패: {_err(exc)}")
+            time.sleep(PAUSE)
+
     annual = next((r for r in listing.get("A", []) if "사업보고서" in r["report_nm"]
                    and "정정" not in r["report_nm"]), None)
     print(f"  최신 사업보고서: {annual}")
